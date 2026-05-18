@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  font-family:
+    "Inter",
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* contenteditable should not show the default focus outline; we draw our own border */
+[contenteditable]:focus {
+  outline: none;
+}
+
+/* Hide scrollbar on the horizontally-scrolling toolbar (keeps space minimal) */
+[role="toolbar"] > div::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Toolbar canvas-passthrough (Bug L-1).
+ *
+ * The toolbar is a fixed bar across the top 60px of the viewport. Without
+ * this rule its empty regions (gaps between groups, brand padding, etc.)
+ * would swallow pointerdown events meant for the canvas underneath. We
+ * disable pointer events on the container and re-enable them on the
+ * interactive descendants — child `pointer-events: auto` correctly
+ * overrides the parent `none`.
+ */
+[role="toolbar"] {
+  pointer-events: none;
+}
+[role="toolbar"] button,
+[role="toolbar"] [role="menu"],
+[role="toolbar"] [role="menuitem"],
+[role="toolbar"] input,
+[role="toolbar"] a {
+  pointer-events: auto;
+}
+
+/*
+ * Visible focus indicator for keyboard navigation (Bug A-3).
+ *
+ * `outline: none` is set on a handful of buttons inline; this rule restores
+ * a clear ring whenever the user is actually navigating with the keyboard.
+ * `:focus-visible` ensures mouse clicks don't leave a stray ring behind.
+ */
+button:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.dark button:focus-visible,
+.dark [role="menuitem"]:focus-visible,
+.dark [role="button"]:focus-visible,
+.dark a:focus-visible,
+.dark input:focus-visible,
+.dark select:focus-visible {
+  outline-color: #818cf8;
+}
+
+/* Style panel layout — mobile bottom sheet, desktop floating right column */
+.style-panel-shell {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 60vh;
+  border-radius: 14px 14px 0 0;
+}
+@media (min-width: 768px) {
+  .style-panel-shell {
+    left: auto;
+    right: 16px;
+    top: 76px; /* TOOLBAR_HEIGHT (60) + 16 */
+    bottom: auto;
+    width: 280px;
+    max-height: calc(100vh - 92px);
+    border-radius: 14px;
+  }
+}
+
+/* Range input visual polish — accent-color already handles the thumb tint */
+input[type="range"] {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.32);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: currentColor;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: currentColor;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
+
+/* Toast entrance animation */
+@keyframes sketchboard-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.sketchboard-toast {
+  animation: sketchboard-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal fade-in */
+@keyframes sketchboard-modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+[role="dialog"][aria-modal="true"] {
+  animation: sketchboard-modal-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Generic fade-in (kept for legacy users of .animate-fade-in) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
